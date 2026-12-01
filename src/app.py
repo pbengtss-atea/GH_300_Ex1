@@ -38,6 +38,48 @@ activities = {
         "schedule": "Mondays, Wednesdays, Fridays, 2:00 PM - 3:00 PM",
         "max_participants": 30,
         "participants": ["john@mergington.edu", "olivia@mergington.edu"]
+    },
+    "Ice Skating Club": {
+        "description": "Practice ice skating skills and learn new routines",
+        "schedule": "Mondays, 3:30 PM - 5:00 PM",
+        "max_participants": 16,
+        "participants": []
+    },
+    "Skiing Club": {
+        "description": "Learn skiing techniques and winter mountain safety",
+        "schedule": "Saturdays, 9:00 AM - 12:00 PM",
+        "max_participants": 12,
+        "participants": []
+    },
+    "Painting Club": {
+        "description": "Explore painting techniques and create original artwork",
+        "schedule": "Wednesdays, 3:30 PM - 5:00 PM",
+        "max_participants": 18,
+        "participants": []
+    },
+    "Photography Club": {
+        "description": "Learn photography skills and develop a creative portfolio",
+        "schedule": "Thursdays, 3:30 PM - 5:00 PM",
+        "max_participants": 15,
+        "participants": []
+    },
+    "Debate Club": {
+        "description": "Build research, reasoning, and public speaking skills",
+        "schedule": "Tuesdays, 3:30 PM - 5:00 PM",
+        "max_participants": 20,
+        "participants": []
+    },
+    "Science Club": {
+        "description": "Investigate scientific questions through experiments and discussion",
+        "schedule": "Fridays, 3:30 PM - 5:00 PM",
+        "max_participants": 20,
+        "participants": []
+    },
+    "Improvisational Blues": {
+        "description": "Learn blues styles and improvise music through guided practice",
+        "schedule": "Thursdays, 4:30 PM - 6:00 PM",
+        "max_participants": 15,
+        "participants": []
     }
 }
 
@@ -61,6 +103,14 @@ def signup_for_activity(activity_name: str, email: str):
 
     # Get the specific activity
     activity = activities[activity_name]
+
+    # Validate student is not already signed up
+    if email in activity["participants"]:
+        raise HTTPException(
+            status_code=409,
+            detail=f"{email} is already signed up for {activity_name}"
+        )
+
 
     # Add student
     activity["participants"].append(email)
